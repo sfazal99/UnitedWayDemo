@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Board · Randolph County</title>
+<meta name="description" content="Volunteer openings from Randolph County nonprofits, pinned in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  =====================================================================
+  SETUP — the only part anyone needs to edit
+  =====================================================================
+  CSV_URL         Google Sheet > File > Share > Publish to web >
+                  choose the "Public" tab > Comma-separated values > Publish.
+                  Paste the link it gives you. Leave "" to show sample listings.
+  LIST_FORM_URL   The Tally form nonprofits use to submit a listing.
+  ALERTS_FORM_URL The Tally form volunteers use to get emails about new openings.
+  =====================================================================
+-->
+<script>
+  window.DIRECTORY_CONFIG = {
+    CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQjIrwFJ3hp8vybxxSakJtyFVg-tM98aVbKVvrweJDqS8LYFqvnI9G2gYbXHyb0Eryje8gcu6dWNMm5/pub?gid=127594197&single=true&output=csv",
+    LIST_FORM_URL: "https://tally.so/r/aOBGjb",
+    ALERTS_FORM_URL: "https://tally.so/r/8NdeyA",
+    OWNER_NAME: "United Way of Randolph County",
+    OWNER_URL: "https://uwrandolph.org",
+    SHOW_SITE_HEADER: true,  /* set to false if this page is placed inside the United Way website, which already shows this header */
+    PUBLIC_URL: ""   /* optional: the short public address QR codes should point to, e.g. "https://uwrandolph.org/volunteer". Leave "" to use this page's address. */
+  };
+</script>
+<style>
+  :root{
+    /* United Way brand palette */
+    --uw-blue:#005191;
+    --uw-blue-deep:#003F72;
+    --uw-light:#539ED0;
+    --uw-red:#FF443B;
+    --uw-orange:#F57814;
+    --uw-yellow:#FFB351;
+    /* Volunteer Center of Randolph County logo colors */
+    --vc-indigo:#545484;
+    --vc-indigo-deep:#3F3F68;
+    --vc-orange:#FC7800;
+    --vc-red:#F03C30;
+    --vc-yellow:#FCB448;
+    /* paper stocks, tinted from the palette */
+    --paper-white:#FBFAF6;
+    --paper-blue:#DCEBF6;
+    --paper-gold:#FFE3B8;
+    --paper-pink:#FFD9D4;
+    --paper-orange:#FFD8B8;
+    --ink:#1E1E24;
+    --ink-soft:#505B67;
+    --display:"League Gothic","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+    --body:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);color:var(--ink);font-size:1rem;line-height:1.55;background:#fff}
+  :focus-visible{outline:3px solid var(--vc-orange);outline-offset:3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 1.25rem}
+
+  /* ---------- Board frame (wood trim) ---------- */
+  /* ---------- United Way site header (matches uwrandolph.org) ---------- */
+  .site{background:#fff;border-bottom:1px solid #E1E1E1;position:relative;z-index:30}
+  .site-row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-top:.9rem;padding-bottom:.9rem}
+  .logo img{display:block;width:290px;height:auto;max-width:100%}
+  .site-right{display:flex;flex-direction:column;align-items:flex-end;gap:.7rem}
+  .utility{display:flex;align-items:center;gap:.6rem}
+  .u-search{display:flex;align-items:center;border:1px solid #CCC;border-radius:5px;overflow:hidden;margin-right:.4rem}
+  .u-search input{border:0;font:inherit;font-size:.9rem;padding:.45rem .6rem;width:150px;color:var(--ink)}
+  .u-search input:focus{outline:none}
+  .u-search button{border:0;background:#fff;color:#111;padding:.45rem .6rem;cursor:pointer;display:flex}
+  .ubtn{display:inline-block;color:#fff;text-decoration:none;text-transform:uppercase;font-size:.95rem;font-weight:500;padding:.55rem 1.1rem;border-radius:5px;line-height:1.2}
+  .ubtn.blue{background:var(--uw-blue)} .ubtn.red{background:var(--uw-red)}
+  .ubtn:hover{filter:brightness(1.1)}
+  .mainnav ul{list-style:none;margin:0;padding:0}
+  .mainnav > ul{display:flex;flex-wrap:wrap;justify-content:flex-end}
+  .mainnav > ul > li{position:relative}
+  .mainnav > ul > li > a{display:block;padding:.4rem .5rem;color:#000;text-decoration:none;text-transform:uppercase;font-size:.8rem;font-weight:600}
+  .mainnav > ul > li > a:hover,.mainnav > ul > li.current > a{color:var(--uw-blue)}
+  .mainnav > ul > li.current > a{box-shadow:inset 0 -3px 0 var(--uw-blue)}
+  .mainnav .sub{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#fff;border:1px solid #E1E1E1;box-shadow:0 8px 18px -10px rgba(0,0,0,.35);padding:.35rem 0;z-index:40}
+  .mainnav > ul > li:nth-last-child(-n+3) > .sub{left:auto;right:0}
+  .mainnav li:hover > .sub,.mainnav li:focus-within > .sub{display:block}
+  .mainnav .sub a{display:block;padding:.5rem .9rem;color:#111;text-decoration:none;font-size:.9rem}
+  .mainnav .sub a:hover{background:#F2F5F8;color:var(--uw-blue)}
+  .burger{display:none;background:none;border:0;color:var(--uw-blue);cursor:pointer;padding:.3rem}
+  @media (max-width:1100px){
+    .site-row{flex-wrap:wrap}
+    .logo img{width:220px}
+    .burger{display:block;order:2}
+    .logo{order:1}
+    .site-right{display:none;width:100%;align-items:stretch;order:3}
+    .site.open .site-right{display:flex}
+    .utility{flex-wrap:wrap;order:2}
+    .mainnav > ul{flex-direction:column}
+    .mainnav > ul > li > a{padding:.7rem 0;border-bottom:1px solid #EEE;font-size:.9rem}
+    .mainnav > ul > li.current > a{box-shadow:none}
+    .mainnav .sub{position:static;display:none;border:0;box-shadow:none;padding:0 0 .4rem 1rem}
+    .u-search{flex:1 1 100%;margin:0 0 .3rem}
+    .u-search input{width:100%}
+  }
+
+
+  /* ---------- About the Volunteer Center (in the header) ---------- */
+  .hero-about{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:1.6rem 0 0;max-width:980px;border-top:1px solid rgba(255,255,255,.22)}
+  .hero-about > div{padding:.9rem 1.2rem .2rem 0;margin-right:1.2rem;border-right:1px solid rgba(255,255,255,.22)}
+  .hero-about > div:last-child{border-right:0;margin-right:0}
+  .hero-about b{display:block;font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.02em;color:var(--vc-yellow);margin-bottom:.2rem}
+  .hero-about span{display:block;font-size:.95rem;line-height:1.45;color:rgba(255,255,255,.9)}
+  .about-toggle{margin-top:1rem;font:inherit;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:5px;padding:.5rem .9rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+  .about-toggle:hover{border-color:#fff}
+  .about-toggle::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+  .about-toggle[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}
+  .about{margin:1.2rem 0 .4rem;background:#fff;color:var(--ink);border-radius:6px;padding:1.6rem 1.75rem}
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:2rem}
+  .about-col h3{font-family:var(--display);font-weight:400;font-size:1.7rem;letter-spacing:.015em;color:var(--vc-indigo);margin:0 0 .8rem;padding-bottom:.45rem;border-bottom:3px solid var(--vc-orange);display:inline-block}
+  .about-col p{margin:0 0 .8rem;font-size:.95rem;line-height:1.55;color:#333}
+  .about-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.9rem}
+  .about-list li{display:flex;gap:.75rem;align-items:flex-start}
+  .about-list svg{flex:none;color:var(--vc-indigo);background:#ECECF3;border-radius:50%;padding:7px;width:34px;height:34px}
+  .about-list b,.about-list li > div > a{display:block;font-weight:700;color:var(--ink);margin-bottom:.1rem}
+  .about-list li > div > a{color:var(--uw-blue)}
+  .about-list span{display:block;font-size:.92rem;color:#555;line-height:1.45}
+  .about-list span a{color:var(--uw-blue)}
+  @media (max-width:860px){
+    .hero-about{grid-template-columns:1fr}
+    .hero-about > div{border-right:0;margin-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding:.7rem 0}
+    .hero-about > div:last-child{border-bottom:0}
+    .about-grid{grid-template-columns:1fr;gap:1.5rem}
+    .about{padding:1.25rem}
+  }
+  /* ---------- multi-select dropdowns ---------- */
+  .multi{position:relative}
+  .mbtn{width:100%;text-align:left;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #C9C9CF;border-radius:5px;padding:.65rem 2.2rem .65rem .75rem;height:2.9rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23005191' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .8rem center}
+  .mbtn:focus{outline:none;border-color:var(--uw-blue);box-shadow:0 0 0 3px rgba(83,158,208,.35)}
+  .mbtn.has{border-color:var(--uw-blue);color:var(--uw-blue);font-weight:500}
+  .mpanel{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:320px;background:#fff;border:1px solid #C9C9CF;border-radius:6px;box-shadow:0 12px 24px -12px rgba(0,0,0,.35);z-index:25;padding:.35rem}
+  .mlist{max-height:290px;overflow:auto}
+  .field .mopt{display:flex;gap:.6rem;align-items:center;padding:.5rem .55rem;margin:0;border-radius:4px;cursor:pointer;font-size:.97rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .field .mopt:hover{background:#F2F5F8}
+  .field .mopt input{width:1.15rem;height:1.15rem;padding:0;margin:0;border:0;accent-color:var(--uw-blue);flex:none}
+  .mopt .n{margin-left:auto;padding-left:1rem;color:#777;font-size:.85rem}
+  .mfoot{display:flex;justify-content:space-between;border-top:1px solid #EEE;margin-top:.3rem;padding:.45rem .3rem .15rem}
+  .mfoot button{font:inherit;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:none;border:0;color:var(--uw-blue);cursor:pointer;padding:.3rem .4rem}
+  .mfoot .done{background:var(--uw-blue);color:#fff;border-radius:4px;padding:.35rem .8rem}
+
+  /* ---------- Header ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--vc-indigo);color:#fff;padding:2.8rem 0 2.6rem}
+  .hero .wrap{position:relative;z-index:1}
+  .arcs{position:absolute;right:-30px;bottom:-250px;width:470px;height:470px;pointer-events:none}
+  @media (max-width:980px){.arcs{display:none}}
+  .hero{padding:2.6rem 0 5.2rem}
+  .eyebrow{margin:0 0 .35rem;font-family:var(--display);font-size:1.5rem;letter-spacing:.02em;color:var(--vc-yellow)}
+  .hero h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.5vw,4.2rem);line-height:1;letter-spacing:.015em;max-width:22ch}
+  .hero .sub{margin:.7rem 0 0;font-size:1.08rem;max-width:52ch;color:rgba(255,255,255,.88)}
+
+  /* filter panel overlapping the hero edge */
+  .filters{position:relative;z-index:2;margin-top:-3.4rem;background:#fff;border:1px solid #DADADA;border-radius:6px;
+    box-shadow:0 10px 24px -14px rgba(40,40,80,.45);padding:1.1rem 1.25rem 1rem;
+    display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:.9rem 1rem;align-items:end}
+  .field label,.field .flabel{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--uw-blue);margin-bottom:.35rem}
+  .field input,.field select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #C9C9CF;border-radius:5px;padding:.65rem .75rem;height:2.9rem}
+  .field select{appearance:none;-webkit-appearance:none;padding-right:2.2rem;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23005191' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .8rem center}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--uw-blue);box-shadow:0 0 0 3px rgba(83,158,208,.35)}
+  .search-wrap{position:relative}
+  .search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:#7A7A85;pointer-events:none}
+  .search-wrap input{padding-left:2.4rem;padding-right:4.2rem}
+  .search-wrap button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font:inherit;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:none;border:0;color:var(--uw-blue);cursor:pointer;padding:.4rem .5rem}
+  @media (max-width:860px){ .filters{grid-template-columns:1fr 1fr} .field.search{grid-column:1/-1} }
+  @media (max-width:520px){ .filters{padding:.9rem;gap:.7rem .7rem} .field:last-child{grid-column:1/-1} }
+
+  .tally{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;color:var(--ink);margin:2.2rem 0 1.2rem;border-bottom:1px solid #E1E1E1;padding-bottom:.5rem}
+  .tally p{margin:0;font-family:var(--display);font-size:2.3rem;letter-spacing:.02em;color:var(--uw-blue)}
+  .tally button{font:inherit;color:var(--uw-blue);background:none;border:0;text-decoration:underline;cursor:pointer;font-size:.95rem}
+  .notice{margin:1.4rem 0 0;background:#FFF4E5;border-left:4px solid var(--vc-orange);color:var(--ink);padding:.6rem .9rem;font-size:.92rem}
+
+  /* ---------- Flyers: varied heights, pinned, each on its own paper stock ---------- */
+  .board{list-style:none;margin:0;padding:0 0 1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;align-items:stretch}
+  .flyer{position:relative;display:block}
+  .flyer > button{all:unset;display:block;cursor:pointer;width:100%}
+  .sheet{position:relative;background:#fff;padding:1.3rem 1.25rem 0;border:1px solid #DADADA;border-top:6px solid var(--pin);border-radius:5px 5px 0 0;
+    transition:border-color .15s, box-shadow .15s}
+  .flyer > button:hover .sheet{border-color:#B5B5B5;border-top-color:var(--pin);box-shadow:0 6px 16px -10px rgba(0,40,80,.45)}
+  .flyer > button:focus-visible{outline:none}
+  .flyer > button:focus-visible .sheet{outline:3px solid var(--vc-orange);outline-offset:4px}
+  .board .pin,.note .pin,dialog .pin{display:none}
+  .pin{position:absolute;top:-9px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--pin);
+    box-shadow:inset -4px -5px 0 rgba(0,0,0,.22),0 4px 4px -1px rgba(0,0,0,.45);z-index:2}
+  .pin::after{content:"";position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.65)}
+  .cause{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--accent);margin:0 0 .35rem}
+  .flyer h2{font-family:var(--display);font-weight:400;font-size:2.15rem;line-height:1;margin:0 0 .5rem;color:var(--uw-blue);letter-spacing:.015em}
+  .flyer .org{margin:0 0 .7rem;font-size:.93rem;color:var(--ink-soft)}
+  .photo{position:relative;margin:.2rem 0 1rem}
+  .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .photo::before{display:none;content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,248,220,.75);transform:rotate(-3deg);z-index:1}
+  .lines{margin:0 0 1.1rem;padding:0;list-style:none;font-size:.95rem}
+  .lines li{padding:.18rem 0;border-bottom:1px solid rgba(29,39,51,.12)}
+  .lines li:last-child{border-bottom:0}
+  .lines b{font-weight:700}
+  .stamp{position:absolute;right:.7rem;top:.7rem;z-index:2;border:0;background:var(--vc-red);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);
+    font-family:var(--body);font-weight:700;font-size:.72rem;line-height:1.15;padding:.2rem .4rem;text-align:center;border-radius:3px}
+  /* picture area: the nonprofit's photo, or a branded tile when there isn't one */
+  .media{position:relative;margin:-1.3rem -1.25rem 1rem;aspect-ratio:16/9;overflow:hidden;background:var(--tint)}
+  .media .fallback{position:absolute;left:50%;bottom:-6%;width:52%;transform:translateX(-50%)}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  dialog .media{margin:-1.8rem -1.75rem 1.2rem;aspect-ratio:2/1}
+  dialog .stamp{right:auto;left:.8rem;top:.8rem}
+  .tally-actions{display:flex;gap:1.2rem;align-items:baseline}
+  .tally .qr-btn{text-decoration:none;font:inherit;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--uw-blue);background:#fff;border:2px solid var(--uw-light);border-radius:5px;padding:.45rem .8rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+  .tally .qr-btn:hover{border-color:var(--uw-blue)}
+
+  /* ---------- Printable QR flyer / poster ---------- */
+  #printArea{display:none}
+  @media print{
+    @page{size:letter;margin:.45in}
+    body.printing{background:#fff}
+    body.printing > *:not(#printArea){display:none!important}
+    body.printing #printArea{display:block}
+  }
+  .pp{font-family:var(--body);color:#111;height:9.75in;overflow:hidden;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pp-band{background:var(--vc-indigo);color:#fff;padding:.18in .3in;display:flex;justify-content:space-between;align-items:baseline}
+  .pp-band b{font-family:var(--display);font-weight:400;font-size:20pt;letter-spacing:.02em;color:var(--vc-yellow)}
+  .pp-band span{font-size:10pt;white-space:nowrap;margin-left:.3in}
+  .pp-photo{height:2.7in;overflow:hidden;background:var(--tint) center/cover no-repeat;border-bottom:.08in solid var(--pin)}
+  .pp-body{padding:.3in .3in 0;flex:1;display:flex;flex-direction:column}
+  .pp-cause{font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:0}
+  .pp h1{font-family:var(--display);font-weight:400;color:var(--uw-blue);font-size:50pt;line-height:.95;margin:.06in 0 .08in;letter-spacing:.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pp-org{font-size:15pt;margin:0 0 .15in;color:#444}
+  .pp-desc{font-size:13pt;line-height:1.45;margin:0 0 .2in;max-width:6.6in;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .pp-row{display:flex;gap:.35in;align-items:flex-end;margin-top:auto}
+  .pp-facts{flex:1;font-size:14pt;line-height:1.5;margin:0;padding:0;list-style:none}
+  .pp-facts li{border-bottom:1px solid #ddd;padding:.04in 0}
+  .pp-hours{display:inline-block;background:var(--vc-red);color:#fff;font-weight:700;font-size:13pt;padding:.05in .14in;border-radius:4px;margin-top:.14in}
+  .pp-qr{width:2.5in;text-align:center;flex:none}
+  .pp-qr svg{width:2.5in;height:2.5in;display:block}
+  .pp-qr p{margin:.06in 0 0;font-weight:700;font-size:13pt;color:var(--uw-blue)}
+  .pp-url{font-size:9pt;color:#555;word-break:break-all;margin:.18in 0 .1in;text-align:center}
+  /* directory poster */
+  .pp.poster .pp-body{align-items:center;text-align:center;justify-content:center}
+  .pp.poster h1{font-size:66pt;max-width:7in;-webkit-line-clamp:3}
+  .pp.poster .pp-sub{font-size:18pt;margin:.1in 0 .3in;color:#333;max-width:6.5in}
+  .pp.poster .pp-qr{width:4.4in}
+  .pp.poster .pp-qr svg{width:4.4in;height:4.4in}
+  .pp.poster .pp-qr p{font-size:18pt}
+  .pp-arcs{height:.9in;display:block;margin:0 auto}
+  /* card footer: how to sign up */
+  .sheet{display:flex;flex-direction:column;height:100%}
+  .flyer,.flyer > button{height:100%}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin:auto -1.25rem 0;padding:.8rem 1.25rem;border-top:1px solid #E1E1E1;background:#F7F7F9;font-size:.88rem}
+  .foot .how{color:var(--ink-soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .foot .more{flex:none;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.8rem;color:var(--uw-blue)}
+  .flyer > button:hover .more{text-decoration:underline}
+
+  .empty{background:#fff;border:1px solid #D9E0E7;max-width:520px;padding:1.5rem 1.6rem;margin:1rem 0 3rem}
+  .empty h2{font-family:var(--display);font-weight:400;font-size:2.3rem;color:var(--uw-blue);margin:0 0 .3rem}
+  .empty p{margin:0}
+
+  /* ---------- Bottom notes ---------- */
+  .notes{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;margin:3rem 0 3rem}
+  .note{position:relative;padding:1.8rem 1.75rem 1.75rem}
+  .note.index{background:var(--uw-blue);color:#fff;border-radius:5px}
+  .note.index h2{color:#fff}
+  .note.index a{background:var(--vc-yellow);color:var(--ink)}
+  .note.index a:hover{background:#fff}
+  .note.sticky{background:#fff;border:1px solid #DADADA;border-top:6px solid var(--vc-orange);border-radius:5px}
+  .note h2{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;margin:0 0 1rem;color:var(--uw-blue);letter-spacing:.015em}
+  .note p{margin:0 0 1.1rem;max-width:40ch}
+  .note a{display:inline-block;font-weight:700;text-transform:uppercase;font-size:.9rem;letter-spacing:.03em;color:#fff;background:var(--uw-blue);text-decoration:none;padding:.7rem 1.2rem;border-radius:5px}
+  .note a:hover{background:var(--uw-blue-deep)}
+  .note .pin{top:-10px}
+  footer{background:#E1E1E1;color:var(--uw-blue);font-size:.9rem;padding:1.6rem 0 2.2rem}
+
+  /* ---------- Detail view ---------- */
+  dialog{border:0;padding:0;background:transparent;max-width:640px;width:calc(100% - 2rem);overflow:visible}
+  dialog::backdrop{background:rgba(40,40,70,.6)}
+  dialog .sheet{padding:1.8rem 1.75rem 1.6rem;border:0;border-top:6px solid var(--pin);border-radius:5px}
+  dialog[open] .sheet{animation:takedown .25s ease-out}
+  @keyframes takedown{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  dialog h2{padding-right:2.6rem;color:var(--uw-blue);letter-spacing:.015em;font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,3.6rem);line-height:.95;margin:0 0 .5rem}
+  dialog .desc{white-space:pre-line;margin:.8rem 0 1rem}
+  dialog h3{font-size:1rem;margin:1rem 0 .15rem}
+  dialog .req{margin:0;white-space:pre-line}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+  .actions a,.actions button{font:inherit;font-weight:700;text-transform:uppercase;font-size:.9rem;letter-spacing:.03em;padding:.7rem 1.1rem;border-radius:5px;cursor:pointer;text-decoration:none}
+  .actions .go{background:var(--uw-blue);color:#fff;border:2px solid var(--uw-blue)}
+  .actions .go:hover{background:var(--uw-blue-deep)}
+  .actions .share{background:#fff;color:var(--uw-blue);border:2px solid var(--uw-light)}
+  .close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1.5px solid #C3CDD7;background:#fff;color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;z-index:3}
+  .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--paper-white);color:var(--ink);padding:.6rem 1.1rem;font-weight:700;box-shadow:0 8px 16px -6px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+  .toast.show{opacity:1}
+
+  /* ---------- Embed mode (?embed=1) ---------- */
+  body.embed .site,body.embed .notes,body.embed .about,body.embed footer{display:none}
+  body.no-site-header .site{display:none}
+  body.embed .hero{display:none}
+  body.embed .filters{margin-top:1rem}
+
+  @media (max-width:720px){
+    .hero{padding:2rem 0 4.6rem}
+    .notes{grid-template-columns:1fr;gap:2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="site" id="siteHeader">
+  <div class="wrap site-row">
+    <a class="logo" href="https://www.uwrandolph.org/"><img src="https://www.uwrandolph.org/sites/uwrandolph/files/Randolph%20County_logo_localization_UWfirst_1line_RGB_0.png" alt="United Way of Randolph County" width="290" height="93"></a>
+    <div class="site-right">
+      <div class="utility">
+        <form class="u-search" action="https://www.uwrandolph.org/search/node" method="get" role="search">
+          <label class="sr-only" for="siteSearch">Search the United Way site</label>
+          <input id="siteSearch" name="keys" type="search" placeholder="Search site">
+          <button type="submit" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </form>
+        <a class="ubtn blue" href="https://www.uwrandolph.org/communityassistance">Get Help</a>
+        <a class="ubtn red" href="https://nc211.org/">NC 211</a>
+        <a class="ubtn blue" href="https://www.uwrandolph.org/donate">Donate</a>
+      </div>
+      <nav class="mainnav" id="mainnav" aria-label="United Way of Randolph County">
+    <ul>
+      <li><a href="https://www.uwrandolph.org/about-us">About Us</a><ul class="sub"><li><a href="https://www.uwrandolph.org/connect-us">Newsletter and Communication</a></li><li><a href="https://www.uwrandolph.org/our-leadership">Our Leadership</a></li><li><a href="https://www.uwrandolph.org/strategic-plan-2026-2028">Strategic Plan 2026-2028</a></li><li><a href="https://www.uwrandolph.org/financials">990</a></li><li><a href="https://www.uwrandolph.org/annualreport">Annual Reports</a></li><li><a href="https://www.uwrandolph.org/privacy-policy">Privacy Policy</a></li><li><a href="https://www.uwrandolph.org/diversity-statement">Diversity Statement</a></li></ul></li>
+      <li><a href="https://www.uwrandolph.org/our-work">Our Work</a><ul class="sub"><li><a href="https://www.uwrandolph.org/youth-opportunity">Youth Opportunity</a></li><li><a href="https://www.uwrandolph.org/healthy-community">Healthy Community</a></li><li><a href="https://www.uwrandolph.org/financial-security">Financial Stability</a></li><li><a href="https://www.uwrandolph.org/community-resiliency">Community Resiliency</a></li><li><a href="https://www.uwrandolph.org/unitedforalice">UnitedforALICE</a></li></ul></li>
+      <li><a href="https://www.uwrandolph.org/communityassistance">Community Assistance</a><ul class="sub"><li><a href="https://www.uwrandolph.org/nc-211">NC 211</a></li><li><a href="https://www.uwrandolph.org/unemployment-guide">Unemployment Guide</a></li><li><a href="https://www.uwrandolph.org/efsp">Emergency Food and Shelter Program</a></li><li><a href="https://www.uwrandolph.org/income-calculator">Income Calculator</a></li><li><a href="https://www.uwrandolph.org/pathways-prosperity">Pathways to Prosperity</a></li></ul></li>
+      <li><a href="https://www.uwrandolph.org/campaign-tool-kit">Campaign</a><ul class="sub"><li><a href="https://www.uwrandolph.org/campaign-tool-kit">Campaign Tool Kit</a></li><li><a href="https://www.uwrandolph.org/corporate-campaign-partners">Corporate Campaign Partners</a></li><li><a href="https://www.uwrandolph.org/car">2026 Car Giveaway</a></li></ul></li>
+      <li><a href="https://www.uwrandolph.org/leadershipgiving">Leadership Giving</a></li>
+      <li><a href="https://www.uwrandolph.org/partner-agencies">Partner Agencies</a><ul class="sub"><li><a href="https://www.uwrandolph.org/partner-agency-resources">Partner Agency Resources</a></li><li><a href="https://www.uwrandolph.org/partner-agencies/request-funding">Request for Funding</a></li></ul></li>
+      <li class="current"><a href="https://www.uwrandolph.org/volunteer-center-randolph-county-0">Volunteer Center</a><ul class="sub"><li><a href="https://www.uwrandolph.org/volunteer-center/community-investment-volunteer">Community Investment Volunteer</a></li><li><a href="https://www.uwrandolph.org/volunteer-center-randolph-county-0">Volunteer Now!</a></li><li><a href="https://www.uwrandolph.org/governors_award">The Governor's Award</a></li><li><a href="https://www.uwrandolph.org/5k">Human Race 2027</a></li></ul></li>
+      <li><a href="https://www.uwrandolph.org/events">Events</a><ul class="sub"><li><a href="https://www.uwrandolph.org/events/become-sponsor">Become a Sponsor</a></li><li><a href="https://www.uwrandolph.org/events/event-sponsors">Event Sponsors</a></li><li><a href="https://www.uwrandolph.org/events/cereal-sale-fundraiser">Cereal Sale Fundraiser</a></li></ul></li>
+    </ul>
+      </nav>
+    </div>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mainnav"><span class="sr-only">Menu</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="arcs" viewBox="0 0 520 520" aria-hidden="true">
+    <path d="M60 300 A200 200 0 0 1 460 300" fill="none" stroke="var(--vc-orange)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M120 300 A140 140 0 0 1 400 300" fill="none" stroke="var(--vc-yellow)" stroke-width="30" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap">
+  <p class="eyebrow">Volunteer Center of Randolph County</p>
+  <h1>Volunteer opportunities in Randolph County</h1>
+  <p class="sub">Local nonprofits post their openings here. Find one that fits, then contact them directly. No account needed.</p>
+  <div class="hero-about">
+    <div><b>Who we are</b><span>Part of United Way, connecting people who want to help with local nonprofits.</span></div>
+    <div><b>What we do</b><span>Free volunteer matching, the Governor's Volunteer Service Awards and the Human Race 5K.</span></div>
+    <div><b>How you can help</b><span>Browse openings below, register as a volunteer, or email us.</span></div>
+  </div>
+  <button class="about-toggle" id="aboutToggle" type="button" aria-expanded="false" aria-controls="about">Read more about us</button>
+  <section class="about" id="about" aria-label="About the Volunteer Center" hidden>
+    <div class="about-grid">
+      <article class="about-col">
+        <h3>Who we are</h3>
+        <p>At The Volunteer Center of Randolph County, we are more than a service. We are a movement of connection, compassion, and community impact. As part of United Way, we exist to empower individuals to find purpose and fulfillment by giving back to the community they call home.</p>
+        <p>Our mission is rooted in the belief that everyone has something valuable to offer. Whether it's a few hours a month or a lifetime commitment, volunteering strengthens the bonds of our community, supports vital causes, and transforms lives, both for those who give and those who receive.</p>
+        <p>Behind every thriving nonprofit, successful fundraiser, and celebrated achievement are dedicated individuals and groups willing to lend their time, talents, and hearts. The Volunteer Center bridges the gap between people who want to serve and the organizations that need their energy and expertise.</p>
+        <p>We celebrate the diversity of our community and strive to ensure everyone, regardless of background or experience, feels empowered to make a difference. Through our programs, events, and partnerships, we inspire action, foster collaboration, and champion the value of volunteerism.</p>
+        <p>Our vision is a Randolph County where neighbors support neighbors, nonprofits thrive, and every individual understands the profound impact they can have by simply choosing to get involved.</p>
+      </article>
+      <article class="about-col">
+        <h3>What we do</h3>
+        <p>We serve as the bridge between volunteers and local nonprofits, providing a free referral service to match individuals with causes that align with their interests and skills.</p>
+        <ul class="about-list">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h6"/><path d="M10 8H7a4 4 0 0 0 0 8h3"/><path d="M14 8h3a4 4 0 0 1 0 8h-3"/></svg><div><b>Volunteer connections</b><span>Pairing individuals, families, and groups with local organizations in need of support.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/></svg><div><b>Celebrating service</b><span>Coordinating the <a href="https://www.uwrandolph.org/governors_award">Governor's Volunteer Service Awards</a> to honor Randolph County's outstanding volunteers.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v4"/><path d="M6 12l3-3 4 1 2 3 3 1"/></svg><div><b>Community fundraising</b><span>Hosting the annual <a href="https://www.uwrandolph.org/5k">Human Race 5K</a>, a spring walk/run that helps nonprofits raise essential funds.</span></div></li>
+        </ul>
+        <p>Our work goes beyond matching volunteers. We aim to ignite a passion for giving back and strengthen the fabric of our community.</p>
+      </article>
+      <article class="about-col">
+        <h3>How you can help</h3>
+        <ul class="about-list">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><div><a href="#board" data-close-about>Browse opportunities</a><span>Find one on this page and contact the nonprofit directly.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><div><a href="https://www.uwrandolph.org/form/volunteer-registration-form">Register as a volunteer</a><span>Complete our Volunteer Registration Form to get started.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><a href="mailto:volunteercenter@uwrandolph.org">Stay informed</a><span>Email volunteercenter@uwrandolph.org about current opportunities or questions.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m8 21 3-6 3 2v4"/><path d="M6 12l3-3 4 1 2 3 3 1"/></svg><div><a href="https://www.uwrandolph.org/5k">Join an event</a><span>Take part in or support the Human Race 5K.</span></div></li>
+        </ul>
+        <p>Your time and talents can make a world of difference. Join us and be part of something bigger.</p>
+      </article>
+    </div>
+  </section>
+</div></div>
+<main class="wrap">
+  <section class="filters" role="search" aria-label="Find opportunities">
+    <div class="field search">
+      <label for="q">Search</label>
+      <div class="search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Dogs, food, tutoring…" autocomplete="off">
+        <button id="clearQ" type="button" hidden>Clear</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="flabel" id="lCause">Cause</span>
+      <div class="multi" id="mCause"></div>
+    </div>
+    <div class="field">
+      <span class="flabel" id="lTown">Town</span>
+      <div class="multi" id="mTown"></div>
+    </div>
+    <div class="field">
+      <label for="fWho">Good for</label>
+      <select id="fWho">
+        <option value="">Anyone</option>
+        <option value="hours">Student service hours</option>
+        <option value="teens">Ages 15 and under</option>
+      </select>
+    </div>
+  </section>
+  <div class="notice" id="notice" hidden></div>
+  <div class="tally">
+    <p id="count" aria-live="polite">Loading opportunities…</p>
+    <div class="tally-actions">
+      <button id="reset" type="button" hidden>Clear filters</button>
+      <button class="qr-btn" id="posterBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h2v2h-2zm2-3h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"/></svg>Print QR poster</button>
+    </div>
+  </div>
+
+  <ul class="board" id="board"></ul>
+  <div class="empty" id="empty" hidden>
+    <h2>Nothing matches those choices</h2>
+    <p>Try a different cause or town, or sign up below to get an email when something new is posted.</p>
+  </div>
+
+
+
+  <section class="notes">
+    <div class="note index">
+      <span class="pin" style="--pin:var(--uw-red)"></span>
+      <h2>Hear about new openings</h2>
+      <p>Get one short email when nonprofits post something new. Unsubscribe anytime.</p>
+      <a id="alertsBtn" href="#" target="_blank" rel="noopener">Sign up for emails</a>
+    </div>
+    <div class="note sticky">
+      <span class="pin" style="--pin:var(--uw-blue)"></span>
+      <h2>Run a nonprofit?</h2>
+      <p>List your volunteer opening here for free. Fill out one form and it goes up after a quick review.</p>
+      <a id="listBtn" href="#" target="_blank" rel="noopener">Post an opening</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="footerText"></div></footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <button class="close" type="button" id="dClose" aria-label="Close">×</button>
+  <div id="dContent"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"></div>
+<script>
+/* QR encoder: QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license, as vendored in qrcode-terminal. "QR Code" is a registered trademark of DENSO WAVE. */
+var QRLib=(function(){var defs={},cache={};function req(n){n=n.replace(/\.js$/,"");if(cache[n])return cache[n].exports;var m={exports:{}};cache[n]=m;defs[n](m,m.exports,req);return m.exports;}
+defs['./QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+defs['./QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+defs['./QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+defs['./QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+defs['./QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+defs['./QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+defs['./QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+defs['./QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+defs['./QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+defs['./index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return {QRCode:req("./index"),ECL:req("./QRErrorCorrectLevel")};})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var CFG = window.DIRECTORY_CONFIG || {};
+
+  /* Each cause gets a paper stock, an accent and a pin color from the UW palette */
+  var CAUSES = [
+    {key:"Youth & Education", paper:"#fff", accent:"#005191", pin:"#005191"},
+    {key:"Food & Hunger",     paper:"#fff", accent:"#C85F00", pin:"#FC7800"},
+    {key:"Health",            paper:"#fff", accent:"#D02A20", pin:"#F03C30"},
+    {key:"Seniors",           paper:"#fff", accent:"#545484", pin:"#545484"},
+    {key:"Animals",           paper:"#fff", accent:"#A36A00", pin:"#FCB448"},
+    {key:"Environment",       paper:"#fff", accent:"#2F7DB3", pin:"#539ED0"},
+    {key:"Community Events",  paper:"#fff", accent:"#C85F00", pin:"#FC7800"},
+    {key:"Housing & Homelessness",       paper:"#fff", accent:"#7A5230", pin:"#B07A45"},
+    {key:"Family & Crisis Support",      paper:"#fff", accent:"#A82D63", pin:"#E0559A"},
+    {key:"Veterans & Military",          paper:"#fff", accent:"#1F3B70", pin:"#3A5A99"},
+    {key:"Disabilities & Special Needs", paper:"#fff", accent:"#00796B", pin:"#26A69A"},
+    {key:"Arts & Culture",               paper:"#fff", accent:"#7E3A98", pin:"#B565D0"},
+    {key:"Technology & Digital Skills",  paper:"#fff", accent:"#455A64", pin:"#78909C"},
+    {key:"Other",             paper:"#fff", accent:"#505050", pin:"#888888"}
+  ];
+  function causeOf(name){
+    var n=String(name||"").trim().toLowerCase();
+    for (var i=0;i<CAUSES.length;i++) if (CAUSES[i].key.toLowerCase()===n) return CAUSES[i];
+    return CAUSES[CAUSES.length-1];
+  }
+
+  /* Sample listings shown until CSV_URL is set (fictional) */
+  var SAMPLE = [
+    {org:"Sample: Hometown Food Pantry",title:"Saturday food box packing",description:"Pack and hand out food boxes for families. Training happens on your first shift, so no experience needed.",categories:"Food & Hunger",schedule:"Recurring",start_date:"",end_date:"",location:"Asheboro",min_age:"14",service_hours:"Yes",requirements:"Closed-toe shoes. Under 16 must come with an adult.",signup:"pantry@example.org",photo:""},
+    {org:"Sample: Paws Rescue League",title:"Dog walking and kennel help",description:"Walk adoptable dogs, refresh water bowls, and help socialize shy pups so they get adopted faster.",categories:"Animals",schedule:"Ongoing",start_date:"",end_date:"",location:"Randleman",min_age:"16",service_hours:"Yes",requirements:"One 45-minute orientation.",signup:"https://example.org/paws",photo:""},
+    {org:"Sample: Reading Buddies",title:"After-school reading partner",description:"Read with a 2nd or 3rd grader for an hour, once a week. Books and activities are provided.",categories:"Youth & Education",schedule:"Recurring",start_date:"",end_date:"",location:"Archdale",min_age:"16",service_hours:"Yes",requirements:"Background check (free, takes about a week).",signup:"https://example.org/read",photo:""},
+    {org:"Sample: Uwharrie Trail Crew",title:"Spring trail cleanup",description:"Clear brush and pick up litter along a 2-mile stretch of trail. Gloves, tools, and lunch provided.",categories:"Environment",schedule:"One-time",start_date:addDays(20),end_date:addDays(20),location:"Troy area",min_age:"12",service_hours:"Yes",requirements:"Sturdy shoes and a water bottle.",signup:"(336) 555-0142",photo:""},
+    {org:"Sample: Golden Years Center",title:"Bingo and card game host",description:"Run bingo or card games with residents on Tuesday afternoons. Mostly it's about good company.",categories:"Seniors",schedule:"Recurring",start_date:"",end_date:"",location:"Asheboro",min_age:"13",service_hours:"No",requirements:"",signup:"https://example.org/golden",photo:""},
+    {org:"Sample: Downtown Merchants Assoc.",title:"Fall festival setup crew",description:"Set up tents, tables, and signs for the downtown fall festival, then help with cleanup at the end of the night.",categories:"Community Events",schedule:"One-time",start_date:addDays(9),end_date:addDays(10),location:"Asheboro",min_age:"14",service_hours:"Yes",requirements:"Able to lift 25 lbs.",signup:"events@example.org",photo:""},
+    {org:"Sample: Free Clinic of the Piedmont",title:"Front desk greeter",description:"Welcome patients, help them sign in, and keep the waiting room running smoothly. Spanish speakers are especially needed.",categories:"Health",schedule:"Ongoing",start_date:"",end_date:"",location:"Liberty",min_age:"18",service_hours:"No",requirements:"Confidentiality training (1 hour, online).",signup:"https://example.org/clinic",photo:""},
+    {org:"Sample: Little Library Project",title:"Build a little free library",description:"Help build and paint book-share boxes for neighborhoods that don't have a library nearby.",categories:"Youth & Education, Community Events",schedule:"One-time",start_date:addDays(30),end_date:addDays(30),location:"Ramseur",min_age:"10",service_hours:"Yes",requirements:"Under 14 must come with an adult.",signup:"build@example.org",photo:""}
+  ];
+
+
+
+  var state={all:[],q:"",causes:[],towns:[],who:""};
+  var $=function(id){return document.getElementById(id);};
+  var params=new URLSearchParams(location.search);
+  if (params.get("embed")==="1") document.body.classList.add("embed");
+
+  function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);}
+  function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;}return Math.abs(h);}
+  function parseDate(s){
+    s=String(s||"").trim(); if(!s) return null;
+    if(/^\d{5}(\.\d+)?$/.test(s)){ var sd=new Date(1899,11,30); sd.setDate(sd.getDate()+Math.floor(+s)); return sd; } /* Google Sheets date serial number */
+    var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+    m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if(m) return new Date(+(m[3].length===2?"20"+m[3]:m[3]),+m[1]-1,+m[2]);
+    var d=new Date(s); return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  }
+  function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+  function fmt(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+  function yes(v){return /^(y|yes|true|1)$/i.test(String(v||"").trim());}
+  function firstUrl(s){var m=String(s||"").match(/https?:\/\/[^\s,"\]]+/);return m?m[0]:"";}
+
+  function parseCSV(text){
+    var rows=[],row=[],cell="",i=0,q=false;
+    while(i<text.length){
+      var ch=text[i];
+      if(q){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+      else if(ch==='"') q=true;
+      else if(ch===','){row.push(cell);cell="";}
+      else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&text[i+1]==='\n') i++; row.push(cell);rows.push(row);row=[];cell=""; }
+      else cell+=ch;
+      i++;
+    }
+    if(cell!==""||row.length){row.push(cell);rows.push(row);}
+    if(!rows.length) return [];
+    var head=rows[0].map(function(h){return h.trim().toLowerCase();});
+    return rows.slice(1).map(function(r){var o={};head.forEach(function(h,j){o[h]=(r[j]||"").trim();});return o;});
+  }
+
+  function normalize(r){
+    if(!r.title||!r.org) return null;
+    var cats=String(r.categories||"").split(/\s*[,;\n]\s*/).filter(Boolean); if(!cats.length) cats=["Other"];
+    var start=parseDate(r.start_date), end=parseDate(r.end_date)||start;
+    if(end && end<today()) return null;
+    var age=parseInt(r.min_age,10), id=slug(r.org+" "+r.title);
+    return {id:id,org:r.org,title:r.title,description:r.description||"",cats:cats,cause:causeOf(cats[0]),
+      schedule:r.schedule||"",start:start,end:end,location:r.location||"",minAge:isNaN(age)?null:age,
+      hours:yes(r.service_hours),requirements:r.requirements||"",signup:r.signup||"",photo:firstUrl(r.photo),
+      tilt:((hash(id)%7)-3)*0.45};
+  }
+  function whenText(x){
+    if(x.start){ if(x.end&&+x.end!==+x.start) return fmt(x.start)+" to "+fmt(x.end); return fmt(x.start); }
+    if(/recur/i.test(x.schedule)) return "Recurring shifts";
+    if(/one/i.test(x.schedule)) return "One-time, date to be announced";
+    return "Ongoing, any time";
+  }
+  function signupLink(s){
+    s=String(s||"").trim(); if(!s) return null;
+    if(/^https?:\/\//i.test(s)) return {href:s,label:"Sign up on their site",tab:s.replace(/^https?:\/\/(www\.)?/i,"").split(/[/?#]/)[0],ext:true};
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return {href:"mailto:"+s,label:"Email "+s,tab:s};
+    var d=s.replace(/[^\d+]/g,""); if(d.length>=10) return {href:"tel:"+d,label:"Call "+s,tab:s};
+    var u=firstUrl(s); if(u) return {href:u,label:"Sign up on their site",tab:"Sign up online",ext:true};
+    return {href:null,label:s,tab:s};
+  }
+
+  function vars(x){ return '--accent:'+x.cause.accent+';--pin:'+x.cause.pin+';--tint:'+x.cause.pin+'1f'; }
+  function arcsSVG(cls){
+    return '<svg class="'+cls+'" viewBox="0 0 400 210" aria-hidden="true"><path d="M30 205 A170 170 0 0 1 370 205" fill="none" stroke="var(--pin)" stroke-width="30" stroke-linecap="round" opacity=".55"/><path d="M85 205 A115 115 0 0 1 315 205" fill="none" stroke="var(--pin)" stroke-width="26" stroke-linecap="round" opacity=".3"/></svg>';
+  }
+  function mediaHTML(x,lazy){
+    return '<div class="media">'+arcsSVG("fallback")+
+      (x.photo?'<img src="'+esc(x.photo)+'" alt="Photo from '+esc(x.org)+'"'+(lazy?' loading="lazy"':'')+' referrerpolicy="no-referrer" onerror="this.remove()">':'')+
+      (x.hours?'<span class="stamp">Service hours OK</span>':'')+'</div>';
+  }
+  function flyerHTML(x){
+    var su=signupLink(x.signup);
+    var how = !su ? "Contact the organization" : /^mailto:/.test(su.href||"") ? "Sign up by email" : /^tel:/.test(su.href||"") ? "Sign up by phone" : su.href ? "Sign up online" : "See how to sign up";
+    var lines='<li><b>When:</b> '+esc(whenText(x))+'</li>'+
+      (x.location?'<li><b>Where:</b> '+esc(x.location)+'</li>':'')+
+      (x.minAge!==null?'<li><b>Ages:</b> '+x.minAge+' and up</li>':'');
+    return '<li class="flyer" style="'+vars(x)+'">'+
+      '<button type="button" data-id="'+x.id+'" aria-label="'+esc(x.title+", "+x.org+". Open details")+'">'+
+      '<div class="sheet">'+mediaHTML(x,true)+
+      '<p class="cause">'+esc(x.cats.join(" + "))+'</p>'+
+      '<h2>'+esc(x.title)+'</h2><p class="org">'+esc(x.org)+'</p>'+
+      '<ul class="lines">'+lines+'</ul>'+
+      '<div class="foot"><span class="how">'+how+'</span><span class="more" aria-hidden="true">Details</span></div></div></button></li>';
+  }
+
+  function matches(x){
+    if(state.causes.length){ var mine=x.cats.map(function(c){return causeOf(c).key;}); if(!state.causes.some(function(c){return mine.indexOf(c)>=0;})) return false; }
+    if(state.towns.length && state.towns.indexOf(x.location)<0) return false;
+    if(state.who==="hours" && !x.hours) return false;
+    if(state.who==="teens" && !(x.minAge===null||x.minAge<=15)) return false;
+    if(state.q){
+      var hay=(x.title+" "+x.org+" "+x.description+" "+x.cats.join(" ")+" "+x.location+" "+x.requirements).toLowerCase();
+      var w=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for(var i=0;i<w.length;i++) if(hay.indexOf(w[i])<0) return false;
+    }
+    return true;
+  }
+  function render(){
+    var list=state.all.filter(matches).sort(function(a,b){return (a.start?+a.start:8.64e15)-(b.start?+b.start:8.64e15);});
+    $("board").innerHTML=list.map(flyerHTML).join("");
+    $("count").textContent = list.length===0 ? "No opportunities match" : list.length===1 ? "1 volunteer opportunity" : list.length+" volunteer opportunities";
+    $("empty").hidden=list.length>0;
+    $("reset").hidden=!(state.q||state.causes.length||state.towns.length||state.who);
+    $("clearQ").hidden=!state.q;
+    syncURL();
+  }
+  /* Multi-select dropdown: a button that opens a checklist */
+  var multis={};
+  function buildMulti(id,key,allLabel,items){
+    var box=$(id), lid=id==="mCause"?"lCause":"lTown";
+    box.innerHTML='<button type="button" class="mbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="'+lid+' '+id+'Val"><span id="'+id+'Val">'+allLabel+'</span></button>'+
+      '<div class="mpanel" hidden role="group" aria-labelledby="'+lid+'"><div class="mlist">'+
+      items.map(function(it){return '<label class="mopt"><input type="checkbox" value="'+esc(it.value)+'"><span>'+esc(it.label)+'</span><span class="n">'+it.n+'</span></label>';}).join("")+
+      '</div><div class="mfoot"><button type="button" class="clear">Clear</button><button type="button" class="done">Done</button></div></div>';
+    var btn=box.querySelector(".mbtn"), panel=box.querySelector(".mpanel");
+    function set(v){ panel.hidden=!v; btn.setAttribute("aria-expanded",String(v)); }
+    function open(v){ if(v) Object.keys(multis).forEach(function(k){ if(k!==id) multis[k].close(); }); set(v); }
+    function label(){
+      var sel=state[key], t=$(id+"Val");
+      t.textContent = !sel.length ? allLabel : sel.length===1 ? sel[0] : sel[0]+" + "+(sel.length-1)+" more";
+      btn.classList.toggle("has",sel.length>0);
+    }
+    function sync(){ [].forEach.call(box.querySelectorAll("input"),function(i){ i.checked=state[key].indexOf(i.value)>=0; }); label(); }
+    btn.addEventListener("click",function(){ open(panel.hidden); if(!panel.hidden){ var f=panel.querySelector("input"); if(f) f.focus(); } });
+    panel.addEventListener("change",function(){ state[key]=[].filter.call(box.querySelectorAll("input"),function(i){return i.checked;}).map(function(i){return i.value;}); label(); render(); });
+    panel.querySelector(".clear").addEventListener("click",function(){ state[key]=[]; sync(); render(); });
+    panel.querySelector(".done").addEventListener("click",function(){ open(false); btn.focus(); });
+    box.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!panel.hidden){ open(false); btn.focus(); } });
+    multis[id]={open:open,close:function(){set(false);},sync:sync};
+  }
+  document.addEventListener("click",function(e){ Object.keys(multis).forEach(function(k){ if(!$(k).contains(e.target)) multis[k].close(); }); });
+  function fillSelects(){
+    var cn={},tn={};
+    state.all.forEach(function(x){ var seen={}; x.cats.forEach(function(c){var k=causeOf(c).key; if(!seen[k]){seen[k]=1;cn[k]=(cn[k]||0)+1;}}); if(x.location) tn[x.location]=(tn[x.location]||0)+1; });
+    buildMulti("mCause","causes","All causes",CAUSES.filter(function(c){return cn[c.key];}).map(function(c){return {value:c.key,label:c.key,n:cn[c.key]};}));
+    buildMulti("mTown","towns","All towns",Object.keys(tn).sort().map(function(t){return {value:t,label:t,n:tn[t]};}));
+  }
+  function sizeAll(){}
+
+  function syncURL(){
+    var p=new URLSearchParams();
+    if(params.get("embed")==="1") p.set("embed","1");
+    if(state.causes.length) p.set("cause",state.causes.join(","));
+    if(state.towns.length) p.set("town",state.towns.join(","));
+    if(state.who==="hours") p.set("hours","1");
+    if(state.who==="teens") p.set("teens","1");
+    if(state.q) p.set("q",state.q);
+    var d=$("detail"); if(d.open&&d.dataset.id) p.set("id",d.dataset.id);
+    var s=p.toString(); try{history.replaceState(null,"",location.pathname+(s?"?"+s:""));}catch(e){}
+  }
+
+  function openDetail(id){
+    var x=state.all.filter(function(i){return i.id===id;})[0]; if(!x) return;
+    var su=signupLink(x.signup);
+    var html='<div class="sheet" style="'+vars(x)+';background:#fff">'+mediaHTML(x,false)+
+      '<p class="cause">'+esc(x.cats.join(" + "))+'</p><h2 id="dTitle">'+esc(x.title)+'</h2><p class="org">'+esc(x.org)+'</p>'+
+      (x.description?'<p class="desc">'+esc(x.description)+'</p>':'')+
+      '<ul class="lines"><li><b>When:</b> '+esc(whenText(x))+'</li>'+(x.location?'<li><b>Where:</b> '+esc(x.location)+'</li>':'')+(x.minAge!==null?'<li><b>Ages:</b> '+x.minAge+' and up</li>':'')+
+      '<li><b>Service hours:</b> '+(x.hours?'Yes, they can sign off on your hours':'Not offered. Ask them if you need hours')+'</li></ul>'+
+      (x.requirements?'<h3>What to know before you go</h3><p class="req">'+esc(x.requirements)+'</p>':'')+
+      '<div class="actions">'+(su?(su.href?'<a class="go" href="'+esc(su.href)+'"'+(su.ext?' target="_blank" rel="noopener"':'')+'>'+esc(su.label)+'</a>':'<p><b>To sign up:</b> '+esc(su.label)+'</p>'):'')+
+      '<button class="share" type="button" id="shareBtn">Share</button>'+
+      '<button class="share" type="button" id="qrBtn">Print QR flyer</button></div></div>';
+    $("dContent").innerHTML=html;
+    var d=$("detail"); d.dataset.id=x.id; if(!d.open) d.showModal();
+    syncURL();
+    $("shareBtn").addEventListener("click",function(){share(x);});
+    $("qrBtn").addEventListener("click",function(){printFlyer(x);});
+  }
+  $("detail").addEventListener("close",function(){this.dataset.id="";syncURL();});
+  $("detail").addEventListener("click",function(e){if(e.target===this) this.close();});
+  $("dClose").addEventListener("click",function(){$("detail").close();});
+
+  function share(x){
+    var url=listingURL(x);
+    if(navigator.share){navigator.share({title:x.title,text:x.title+" with "+x.org,url:url}).catch(function(){});return;}
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){toast("Link copied");},function(){toast(url);}); else toast(url);
+  }
+  /* ---------- QR codes and printing ---------- */
+  function baseURL(){ return (CFG.PUBLIC_URL||"").trim() || (location.origin+location.pathname); }
+  function listingURL(x){ var b=baseURL(); return b+(b.indexOf("?")>=0?"&":"?")+"id="+encodeURIComponent(x.id); }
+  function viewURL(){
+    var p=new URLSearchParams();
+    if(state.causes.length) p.set("cause",state.causes.join(",")); if(state.towns.length) p.set("town",state.towns.join(","));
+    if(state.who==="hours") p.set("hours","1"); if(state.who==="teens") p.set("teens","1"); if(state.q) p.set("q",state.q);
+    var s=p.toString(), b=baseURL(); return b+(s?(b.indexOf("?")>=0?"&":"?")+s:"");
+  }
+  function qrSVG(text){
+    var q=new QRLib.QRCode(-1,QRLib.ECL.M); q.addData(text); q.make();
+    var n=q.getModuleCount(), d="";
+    for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d+="M"+(c+4)+" "+(r+4)+"h1v1h-1z";
+    return '<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+  }
+  function runPrint(html){
+    var area=$("printArea"); area.innerHTML=html; document.body.classList.add("printing");
+    var imgs=[].slice.call(area.querySelectorAll("img"));
+    Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):null;})).then(function(){
+      setTimeout(function(){ window.print(); },60);
+    });
+  }
+  window.addEventListener("afterprint",function(){ document.body.classList.remove("printing"); $("printArea").innerHTML=""; });
+  function printFlyer(x){
+    var url=listingURL(x);
+    var facts='<li><b>When:</b> '+esc(whenText(x))+'</li>'+(x.location?'<li><b>Where:</b> '+esc(x.location)+'</li>':'')+(x.minAge!==null?'<li><b>Ages:</b> '+x.minAge+' and up</li>':'');
+    runPrint('<div class="pp" style="'+vars(x)+'">'+
+      '<div class="pp-band"><b>Volunteer Center of Randolph County</b><span>'+esc(CFG.OWNER_NAME||"")+'</span></div>'+
+      (x.photo?'<div class="pp-photo"><img src="'+esc(x.photo)+'" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()"></div>':'<div class="pp-photo">'+arcsSVG("pp-arcs").replace('class="pp-arcs"','class="pp-arcs" style="height:2.2in;margin-top:.55in"')+'</div>')+
+      '<div class="pp-body"><p class="pp-cause">'+esc(x.cats.join(" + "))+'</p><h1>'+esc(x.title)+'</h1><p class="pp-org">'+esc(x.org)+'</p>'+(x.description?'<p class="pp-desc">'+esc(x.description)+'</p>':'')+
+      '<div class="pp-row"><div style="flex:1"><ul class="pp-facts">'+facts+'</ul>'+(x.hours?'<span class="pp-hours">Counts for student service hours</span>':'')+'</div>'+
+      '<div class="pp-qr">'+qrSVG(url)+'<p>Scan to sign up</p></div></div>'+
+      '<p class="pp-url">'+esc(url)+'</p></div></div>');
+  }
+  function printPoster(){
+    var url=viewURL(), bits=[];
+    function list(a,j){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" "+j+" "+a[a.length-1]; }
+    if(state.causes.length) bits.push(list(state.causes,"or")); if(state.towns.length) bits.push("in "+list(state.towns,"or"));
+    if(state.who==="hours") bits.push("that count for student service hours"); if(state.who==="teens") bits.push("for ages 15 and under");
+    var sub = bits.length ? "Showing opportunities: "+bits.join(" ") : "Local nonprofits post their openings in one place. Find one that fits you. No account needed.";
+    runPrint('<div class="pp poster" style="--pin:#545484;--tint:#5454841f">'+
+      '<div class="pp-band"><b>Volunteer Center of Randolph County</b><span>'+esc(CFG.OWNER_NAME||"")+'</span></div>'+
+      '<div class="pp-body"><h1>Find a place to volunteer</h1><p class="pp-sub">'+esc(sub)+'</p>'+
+      '<div class="pp-qr">'+qrSVG(url)+'<p>Scan to see opportunities</p></div>'+
+      '<p class="pp-url">'+esc(url)+'</p></div></div>');
+  }
+  $("posterBtn").addEventListener("click",printPoster);
+
+  var tt; function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},2200);}
+
+  $("board").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-id]"); if(b) openDetail(b.dataset.id);
+  });
+
+
+  var qT;
+  $("q").addEventListener("input",function(){var v=this.value;clearTimeout(qT);qT=setTimeout(function(){state.q=v.trim();render();},120);});
+  $("clearQ").addEventListener("click",function(){$("q").value="";state.q="";render();$("q").focus();});
+  ["fWho"].forEach(function(id){ $(id).addEventListener("change",function(){
+    state.who=this.value;
+    sizeBlank(this); render(); }); });
+  $("reset").addEventListener("click",function(){state.q=state.who="";state.causes=[];state.towns=[];$("q").value="";$("fWho").value="";Object.keys(multis).forEach(function(k){multis[k].sync();});render();});
+
+  if(CFG.SHOW_SITE_HEADER===false) document.body.classList.add("no-site-header");
+  function setAbout(open){ $("about").hidden=!open; $("aboutToggle").setAttribute("aria-expanded",String(open)); $("aboutToggle").textContent=open?"Show less":"Read more about us"; }
+  $("aboutToggle").addEventListener("click",function(){ setAbout($("about").hidden); });
+  $("about").addEventListener("click",function(e){ if(e.target.closest("[data-close-about]")) setAbout(false); });
+  $("burger").addEventListener("click",function(){ var h=$("siteHeader"), o=!h.classList.contains("open"); h.classList.toggle("open",o); this.setAttribute("aria-expanded",String(o)); });
+  $("alertsBtn").href=CFG.ALERTS_FORM_URL||"#"; $("listBtn").href=CFG.LIST_FORM_URL||"#";
+  $("footerText").textContent=(CFG.OWNER_NAME?CFG.OWNER_NAME+" maintains this directory. ":"")+"Listings come from local nonprofits and are reviewed before they appear.";
+
+  function start(rows,isSample){
+    state.all=rows.map(normalize).filter(Boolean);
+    fillSelects();
+    function plist(k,valid){ return (params.get(k)||"").split(",").map(function(v){return v.trim();}).filter(function(v){return v&&valid.indexOf(v)>=0;}); }
+    state.causes=plist("cause",CAUSES.map(function(c){return c.key;})); state.towns=plist("town",state.all.map(function(x){return x.location;})); state.q=params.get("q")||"";
+    state.who=params.get("hours")==="1"?"hours":params.get("teens")==="1"?"teens":"";
+    $("fWho").value=state.who; $("q").value=state.q;
+    Object.keys(multis).forEach(function(k){multis[k].sync();});
+    render();
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sizeAll); sizeAll();
+    if(isSample){var n=$("notice");n.hidden=false;n.textContent="These are sample listings. Add the Google Sheet link in the setup section of this file to show real ones.";}
+    var id=params.get("id"); if(id) openDetail(id);
+  }
+  if(CFG.CSV_URL){
+    fetch(CFG.CSV_URL,{cache:"no-store"}).then(function(r){if(!r.ok) throw 0;return r.text();})
+      .then(function(t){start(parseCSV(t),false);})
+      .catch(function(){$("count").textContent="Opportunities couldn't load";var n=$("notice");n.hidden=false;n.textContent = location.protocol==="file:" ? "Listings can't load when this file is opened straight from your computer. Open it through a web address instead (any web host, or a local server such as: python -m http.server)." : "Check your connection and refresh. If this keeps happening, the sheet link in the setup section may have changed.";});
+  } else start(SAMPLE,true);
+  window.addEventListener("resize",function(){clearTimeout(qT);qT=setTimeout(sizeAll,150);});
+})();
+</script>
+</body>
+</html>
