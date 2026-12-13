@@ -17,6 +17,7 @@
                   Paste the link it gives you. Leave "" to show sample listings.
   LIST_FORM_URL   The Tally form nonprofits use to submit a listing.
   ALERTS_FORM_URL The Tally form volunteers use to get emails about new openings.
+  SIGNUP_FORM_URL The Tally form volunteers use to sign up for a specific opportunity.
   =====================================================================
 -->
 <script>
@@ -24,6 +25,7 @@
     CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQjIrwFJ3hp8vybxxSakJtyFVg-tM98aVbKVvrweJDqS8LYFqvnI9G2gYbXHyb0Eryje8gcu6dWNMm5/pub?gid=127594197&single=true&output=csv",
     LIST_FORM_URL: "https://tally.so/r/aOBGjb",
     ALERTS_FORM_URL: "https://tally.so/r/8NdeyA",
+    SIGNUP_FORM_URL: "https://tally.so/r/aOBKOW",  /* volunteer sign-up form (Tally); used when a nonprofit chose "Through the Volunteer Center" */
     OWNER_NAME: "United Way of Randolph County",
     OWNER_URL: "https://uwrandolph.org",
     SHOW_SITE_HEADER: true,  /* set to false if this page is placed inside the United Way website, which already shows this header */
@@ -268,6 +270,8 @@
   dialog .stamp{right:auto;left:1rem;top:1rem}
   .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
   .actions a,.actions button{font:inherit;font-weight:600;font-size:.88rem;padding:.68rem 1.15rem;border-radius:6px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}
+  .contact-note{margin:.85rem 0 0;font-size:.88rem;color:var(--ink-soft)}
+  .contact-note a{color:var(--uw-blue);font-weight:600}
   .actions .go{background:var(--uw-blue);color:#fff;border:1px solid var(--uw-blue)}
   .actions .go:hover{background:var(--uw-blue-deep)}
   .actions .share{background:#fff;color:var(--uw-navy);border:1px solid var(--border-strong)}
@@ -902,7 +906,8 @@ return {QRCode:req("./index"),ECL:req("./QRErrorCorrectLevel")};})();
     var age=parseInt(r.min_age,10), id=slug(r.org+" "+r.title);
     return {id:id,org:r.org,title:r.title,description:r.description||"",cats:cats,cause:causeOf(cats[0]),
       schedule:r.schedule||"",start:start,end:end,location:cleanLocation(r.location),minAge:isNaN(age)?null:age,
-      hours:yes(r.service_hours),requirements:r.requirements||"",signup:r.signup||"",photo:firstUrl(r.photo)};
+      hours:yes(r.service_hours),requirements:r.requirements||"",signup:r.signup||"",photo:firstUrl(r.photo),
+      sid:r.id||"",viaCenter:/volunteer center/i.test(r.signup_method||"")&&!!r.id&&!!CFG.SIGNUP_FORM_URL};
   }
   function whenText(x){
     if(x.start){ if(x.end&&+x.end!==+x.start) return fmt(x.start)+" to "+fmt(x.end); return fmt(x.start); }
@@ -919,6 +924,9 @@ return {QRCode:req("./index"),ECL:req("./QRErrorCorrectLevel")};})();
     return {href:null,label:s,tab:s};
   }
 
+  function signupFormURL(x){
+    var u=CFG.SIGNUP_FORM_URL; return u+(u.indexOf("?")>=0?"&":"?")+"listing="+encodeURIComponent(x.sid)+"&title="+encodeURIComponent(x.title)+"&org="+encodeURIComponent(x.org);
+  }
   function vars(x){ return '--accent:'+x.cause.accent+';--tint:'+x.cause.tint; }
 
   /* Subtle architectural grid & civic badge instead of large cartoon arcs */
@@ -947,7 +955,7 @@ return {QRCode:req("./index"),ECL:req("./QRErrorCorrectLevel")};})();
 
   function flyerHTML(x){
     var su=signupLink(x.signup);
-    var how = !su ? "Contact organization" : /^mailto:/.test(su.href||"") ? "Sign up via email" : /^tel:/.test(su.href||"") ? "Sign up via phone" : su.href ? "Sign up online" : "View instructions";
+    var how = x.viaCenter ? "Sign up here" : !su ? "Contact organization" : /^mailto:/.test(su.href||"") ? "Sign up via email" : /^tel:/.test(su.href||"") ? "Sign up via phone" : su.href ? "Sign up online" : "View instructions";
     var lines='<li><b>When</b><span>'+esc(whenText(x))+'</span></li>'+
       (x.location?'<li><b>Where</b><span>'+esc(x.location)+'</span></li>':'')+
       (x.minAge!==null?'<li><b>Ages</b><span>'+x.minAge+'+</span></li>':'');
@@ -1036,9 +1044,12 @@ return {QRCode:req("./index"),ECL:req("./QRErrorCorrectLevel")};})();
       '<ul class="lines"><li><b>When</b><span>'+esc(whenText(x))+'</span></li>'+(x.location?'<li><b>Where</b><span>'+esc(x.location)+'</span></li>':'')+(x.minAge!==null?'<li><b>Ages</b><span>'+x.minAge+' and up</span></li>':'')+
       '<li><b>Service hours</b><span>'+(x.hours?'Eligible — organization can verify hours':'Not listed — inquire directly with organization')+'</span></li></ul>'+
       (x.requirements?'<h3>Requirements &amp; preparation</h3><p class="req">'+esc(x.requirements)+'</p>':'')+
-      '<div class="actions">'+(su?(su.href?'<a class="go" href="'+esc(su.href)+'"'+(su.ext?' target="_blank" rel="noopener"':'')+'>'+esc(su.label)+'</a>':'<p><b>How to apply:</b> '+esc(su.label)+'</p>'):'')+
+      '<div class="actions">'+(x.viaCenter?'<a class="go" href="'+esc(signupFormURL(x))+'" target="_blank" rel="noopener">Sign up</a>':
+        (su?(su.href?'<a class="go" href="'+esc(su.href)+'"'+(su.ext?' target="_blank" rel="noopener"':'')+'>'+esc(su.label)+'</a>':'<p><b>How to apply:</b> '+esc(su.label)+'</p>'):''))+
       '<button class="share" type="button" id="shareBtn">Copy link</button>'+
-      '<button class="share" type="button" id="qrBtn">Print QR flyer</button></div></div></div>';
+      '<button class="share" type="button" id="qrBtn">Print QR flyer</button></div>'+
+      (x.viaCenter&&su?'<p class="contact-note">Questions first? '+(su.href?'<a href="'+esc(su.href)+'"'+(su.ext?' target="_blank" rel="noopener"':'')+'>'+esc(su.tab)+'</a>':esc(su.label))+'</p>':'')+
+      '</div></div>';
     $("dContent").innerHTML=html;
     var d=$("detail"); d.dataset.id=x.id; if(!d.open) d.showModal();
     syncURL();
